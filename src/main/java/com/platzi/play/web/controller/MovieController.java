@@ -1,7 +1,7 @@
 package com.platzi.play.web.controller;
 
-import com.platzi.play.persistence.crud.CrudMovieEntity;
-import com.platzi.play.persistence.entity.MovieEntity;
+import com.platzi.play.domain.dto.MovieDto;
+import com.platzi.play.domain.service.MovieService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,15 +16,15 @@ import java.util.List;
 @RestController
 public class MovieController
 {
-    private final CrudMovieEntity crudMovieEntity;
+    private final MovieService movieService;
 
-    public MovieController(final CrudMovieEntity crudMovieEntity)
+    public MovieController(final MovieService movieService)
     {
-        this.crudMovieEntity = crudMovieEntity;
+        this.movieService = movieService;
     }
 
     @GetMapping("/movies")
-    public List<MovieEntity> getAll() {
-        return (List<MovieEntity>) this.crudMovieEntity.findAll();
+    public List<MovieDto> getAll() {
+        return this.movieService.getAll();
     }
 }
