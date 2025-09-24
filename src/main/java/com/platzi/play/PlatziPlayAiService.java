@@ -1,6 +1,7 @@
 package com.platzi.play;
 
 import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.V;
 import dev.langchain4j.service.spring.AiService;
 
 /**
@@ -13,8 +14,8 @@ import dev.langchain4j.service.spring.AiService;
 public interface PlatziPlayAiService
 {
     @UserMessage("""
-            Generate a greeting message to the platform for manage movies PlatziPlay.
+            Generate a greeting message to the platform for manage movies {{platform}}.
             Use less than 120 characters and do it with Platzi style.
             """)
-    String generateGreeting();
+    String generateGreeting(@V("platform")String platform);
 }

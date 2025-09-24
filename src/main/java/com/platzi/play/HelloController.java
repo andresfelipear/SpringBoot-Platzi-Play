@@ -1,5 +1,6 @@
 package com.platzi.play;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,16 +14,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloController
 {
+    private final String platform;
     private final PlatziPlayAiService aiService;
 
-    public HelloController(final PlatziPlayAiService aiService)
+    public HelloController(@Value("${spring.application.name}")String platform, final PlatziPlayAiService aiService)
     {
         this.aiService = aiService;
+        this.platform = platform;
     }
 
 
     @GetMapping("/")
     public String hello(){
-        return this.aiService.generateGreeting();
+        return this.aiService.generateGreeting(platform);
     }
 }
