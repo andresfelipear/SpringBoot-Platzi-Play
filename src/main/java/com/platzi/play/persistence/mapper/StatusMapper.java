@@ -18,10 +18,9 @@ public class StatusMapper
     @Named("booleanToStatus")
     public static String booleanToStatus(Boolean status)
     {
-        if(status){
+        if(status == null || status){
             return "D";
-        } else {
-            return "N";
         }
+        return "N";
     }
 }

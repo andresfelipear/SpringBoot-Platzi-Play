@@ -1,11 +1,14 @@
 package com.platzi.play.persistence;
 
 import com.platzi.play.domain.dto.MovieDto;
+import com.platzi.play.domain.dto.UpdateMovieDto;
 import com.platzi.play.domain.repository.MovieRepository;
 import com.platzi.play.persistence.crud.CrudMovieEntity;
+import com.platzi.play.persistence.entity.MovieEntity;
 import com.platzi.play.persistence.mapper.MovieMapper;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -31,5 +34,42 @@ public class MovieEntityRepository implements MovieRepository
     public List<MovieDto> getAll()
     {
         return this.movieMapper.toDtos(this.crudMovieEntity.findAll());
+    }
+
+    @Override
+    public MovieDto getById(final Long id)
+    {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+        return this.movieMapper.toDto(movieEntity);
+    }
+
+    @Override
+    public MovieDto save(final MovieDto movieDto)
+    {
+        MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
+
+        return this.movieMapper.toDto(this.crudMovieEntity.save(movieEntity));
+    }
+
+    @Override
+    public MovieDto update(final Long id, final UpdateMovieDto updateMovieDto)
+    {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+
+        if(movieEntity == null) return null;
+
+//        movieEntity.setTitle(updateMovieDto.title());
+//        movieEntity.setReleaseDate(updateMovieDto.releaseDate());
+//        movieEntity.setRating(BigDecimal.valueOf(updateMovieDto.rating()));
+
+        this.movieMapper.updateEntityFromDto(updateMovieDto, movieEntity);
+
+        return this.movieMapper.toDto(crudMovieEntity.save(movieEntity));
+    }
+
+    @Override
+    public void delete(final Long id)
+    {
+        this.crudMovieEntity.deleteById(id);
     }
 }
