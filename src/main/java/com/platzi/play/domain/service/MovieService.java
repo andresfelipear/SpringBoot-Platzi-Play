@@ -3,6 +3,7 @@ package com.platzi.play.domain.service;
 import com.platzi.play.domain.dto.MovieDto;
 import com.platzi.play.domain.dto.UpdateMovieDto;
 import com.platzi.play.domain.repository.MovieRepository;
+import dev.langchain4j.agent.tool.Tool;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class MovieService
         this.movieRepository = movieRepository;
     }
 
+    @Tool("Search for all the movies in the platform.")
     public List<MovieDto> getAll()
     {
         return this.movieRepository.getAll();
