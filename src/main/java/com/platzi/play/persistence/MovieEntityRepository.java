@@ -3,6 +3,7 @@ package com.platzi.play.persistence;
 import com.platzi.play.domain.dto.MovieDto;
 import com.platzi.play.domain.dto.UpdateMovieDto;
 import com.platzi.play.domain.exception.MovieAlreadyExistsException;
+import com.platzi.play.domain.exception.MovieNotExistsException;
 import com.platzi.play.domain.repository.MovieRepository;
 import com.platzi.play.persistence.crud.CrudMovieEntity;
 import com.platzi.play.persistence.entity.MovieEntity;
@@ -60,11 +61,9 @@ public class MovieEntityRepository implements MovieRepository
     {
         MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
 
-        if(movieEntity == null) return null;
-
-//        movieEntity.setTitle(updateMovieDto.title());
-//        movieEntity.setReleaseDate(updateMovieDto.releaseDate());
-//        movieEntity.setRating(BigDecimal.valueOf(updateMovieDto.rating()));
+        if(movieEntity == null){
+            throw new MovieNotExistsException(id);
+        }
 
         this.movieMapper.updateEntityFromDto(updateMovieDto, movieEntity);
 
@@ -74,6 +73,12 @@ public class MovieEntityRepository implements MovieRepository
     @Override
     public void delete(final Long id)
     {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+
+        if(movieEntity == null){
+            throw new MovieNotExistsException(id);
+        }
+
         this.crudMovieEntity.deleteById(id);
     }
 }

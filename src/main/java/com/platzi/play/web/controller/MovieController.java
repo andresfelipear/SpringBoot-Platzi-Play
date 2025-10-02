@@ -73,11 +73,6 @@ public class MovieController
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMovie(@PathVariable final long id)
     {
-        MovieDto movieDto = this.movieService.getById(id);
-        if(movieDto == null)
-        {
-            return ResponseEntity.notFound().build();
-        }
         this.movieService.delete(id);
         return ResponseEntity.ok().build();
     }
